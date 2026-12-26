@@ -1,0 +1,92 @@
+[
+  {
+    "number": 1,
+    "title": "Entegra TSB 22-068, July 2022",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10216062-0001.pdf",
+    "note": "Covers certain 2020-2022 Aspire coaches; specifies a 4-way 3M IDC plug, Jayco 0230430. Passenger-side distribution panel and G12 are identified."
+  },
+  {
+    "number": 2,
+    "title": "Aqua-Hot 400D installation manual, revision 220504",
+    "url": "https://library.aquahot.com/wp-content/uploads/2022/04/AHE-400-D02-Installation-Manual.pdf",
+    "note": "PDF pages 17-18: RV-C pin functions and 3M 37104-A165-00E-MB mating housing. This establishes a connector reference, not which Aqua-Hot model Randy owns."
+  },
+  {
+    "number": 3,
+    "title": "3M Mini-Clamp II product",
+    "url": "https://www.3m.com/3M/en_XW/p/d/v000127135/",
+    "note": "Manufacturer reference for the 4-position 37104-A165-00E MB plug."
+  },
+  {
+    "number": 4,
+    "title": "Firefly factory cable 70077A",
+    "url": "https://www.fireflyint.com/products/70077a-6-ft-plugplug-drop-cable-assembly",
+    "note": "Six-foot plug/plug RV-C drop cable. Price not exposed in the retrieved product page; quote required."
+  },
+  {
+    "number": 5,
+    "title": "Waveshare purchase page, SKU 32108",
+    "url": "https://www.waveshare.com/product/esp32-s3-poe-eth-8di-8do.htm",
+    "note": "Listed one-unit price $42.99; lower prices shown on category pages are quantity breaks."
+  },
+  {
+    "number": 6,
+    "title": "Waveshare technical documentation",
+    "url": "https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO",
+    "note": "Isolated CAN, W5500 Ethernet, IEEE 802.3af PoE, 7-36V input, DIN enclosure and GPIO assignments."
+  },
+  {
+    "number": 7,
+    "title": "ESPHome exact-board example",
+    "url": "https://devices.esphome.io/devices/waveshare-esp32-s3-eth-8di-8do/",
+    "note": "Reference for Ethernet, ESP32-S3 memory and CAN setup; its sample CAN rate is not the RV-C rate."
+  },
+  {
+    "number": 8,
+    "title": "ESPHome ESP32 CAN",
+    "url": "https://esphome.io/components/canbus/esp32_can/",
+    "note": "LISTENONLY disables transmission and acknowledgments; ESP32-S3 supports 250 kbps."
+  },
+  {
+    "number": 9,
+    "title": "ESPHome CAN frame automation",
+    "url": "https://esphome.io/components/canbus/",
+    "note": "Extended-ID matching, masks and frame callbacks."
+  },
+  {
+    "number": 10,
+    "title": "SilverLeaf RV-C primer",
+    "url": "https://silverleafelectronics.com/wp-content/uploads/2021/10/RV-C-Primer.pdf",
+    "note": "RV-C network structure, DGN/instance concepts and the two trunk terminating resistors."
+  },
+  {
+    "number": 11,
+    "title": "LibreCoach cable assembly",
+    "url": "https://librecoach.com/build/can-cable/",
+    "note": "Factory-style 3M insertion order from latch end: red, white, blue, black."
+  },
+  {
+    "number": 12,
+    "title": "TRC: Mean Well TS35/7.5-200",
+    "url": "https://www.trcelectronics.com/products/mean-well-ts35-7-5-200",
+    "note": "200 x 35 x 7.5 mm rail; listed $3.95."
+  },
+  {
+    "number": 13,
+    "title": "Jameco: Altech CA802",
+    "url": "https://www.jameco.com/z/CA802-Altech-DIN-Terminal-Block-End-Stop-Fits-35mm-DIN-Rails-32x45x8-mm-Gray_2478471.html",
+    "note": "8 mm wide TS35 end stop; listed $0.54 each."
+  },
+  {
+    "number": 14,
+    "title": "Waytek: Littelfuse 0FHA0001ZXJ",
+    "url": "https://www.waytekwire.com/product/littelfuse-0fha0001zxj-ato-atc-in-line-fuse",
+    "note": "ATO/ATC fuse holder; indexed one-unit price $5.20. The holder rating is not the fuse rating to install."
+  },
+  {
+    "number": 15,
+    "title": "DigiKey: optional loose connector",
+    "url": "https://www.digikey.com/en/products/detail/3m/37104-A165-00E-MB/1855697",
+    "note": "3M9010-ND, 20-24 AWG connector; indexed $4.10 each. Not needed when buying the factory cable."
+  }
+]

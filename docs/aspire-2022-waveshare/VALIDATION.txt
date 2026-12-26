@@ -1,0 +1,41 @@
+VALIDATION RECORD - 2026-12-25 (America/New_York)
+
+Hardware target: Waveshare ESP32-S3-POE-ETH-8DI-8DO, SKU 32108.
+ESPHome: 2026.12.2
+Framework: ESP-IDF 6.1.1
+
+PASS: ESPHome schema/configuration validation.
+PASS: C++ source generation.
+PASS: Full ESP-IDF firmware build; exit code 0.
+      INFO Successfully compiled program.
+      RAM used: 63,751 / 341,760 bytes (18.7%).
+      Flash app used: 439,871 / 8,126,464 bytes (5.4%).
+PASS: Parts arithmetic independently checked using decimal arithmetic:
+      $112.22 subtotal. With default $25 shipping and unset tax: $137.22.
+PASS: Seven-page PDF rendered and visually checked for clipping/overflow.
+
+Expected build warnings:
+- GPIO3 is an ESP32-S3 strapping pin. Waveshare documents it as CAN RX;
+  do not add external pull-up/down resistors to the physical pin.
+- ESPHome recommends encrypted OTA over an OTA password for efficiency.
+  The included file uses a unique user-supplied OTA password, a supported
+  configuration, and a separate native API encryption key.
+
+Compilation used a temporary secrets.yaml OUTSIDE this deliverable folder.
+The distributed secrets.example.yaml contains placeholders only.
+Do not flash validation build images: their credentials are temporary.
+No firmware binaries, private keys, build cache or real secrets are included.
+
+NOT TESTED:
+- Connector keying, pin continuity or VIN-specific network port fit.
+- Delivered board revision, isolated CAN reference terminal/ground domains.
+- Coach power branch, fuse behavior, surge tolerance or thermal environment.
+- USB flash, DHCP/runtime Ethernet, API, OTA on actual hardware.
+- Live CAN reception, bus error behavior, loss-free capture or coach controls.
+- Appliance DGN decoding, source-address management or command behavior.
+
+LIMITS:
+LISTENONLY mode is configured; no CAN send actions exist. Capture is capped
+at 50 matching frames/second; it is intentionally not lossless. The omission
+counter reports the application log limiter only, not all possible CAN drops.
+There is no active-controller implementation or hardware conformance claim.

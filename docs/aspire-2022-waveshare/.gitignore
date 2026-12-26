@@ -1,0 +1,11 @@
+secrets.yaml
+secrets.*.yaml
+!secrets.example.yaml
+.esphome/
+.pio/
+build/
+*.bin
+*.elf
+photos/
+private/
+.DS_Store

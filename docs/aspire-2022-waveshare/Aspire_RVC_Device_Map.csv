@@ -1,0 +1,11 @@
+Coach device / location,Observed DGN hex,Source hex,Instance (per DGN definition),Off payload,On payload,Dim payload,Factory action and timestamp,Repeated after power cycle,Verified / notes
+Kitchen ceiling light,,,,,,,,,
+Dinette light,,,,,,,,,
+Sink light,,,,,,,,,
+Fresh tank level,,,,,,,,,
+Gray tank level,,,,,,,,,
+Black tank level,,,,,,,,,
+House battery voltage,,,,,,,,,
+Water pump status,,,,,,,,,
+Generator running status,,,,,,,,,
+Climate zone status,,,,,,,,,

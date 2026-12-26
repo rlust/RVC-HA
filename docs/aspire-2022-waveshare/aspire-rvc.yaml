@@ -1,0 +1,194 @@
+# 2022 Entegra Aspire: passive RV-C commissioning gateway.
+# Hardware: Waveshare ESP32-S3-POE-ETH-8DI-8DO, SKU 32108 ONLY.
+# No CAN commands or coach device instance numbers are assumed.
+# Put your own credentials in ESPHome's secrets.yaml before installing.
+esphome:
+  name: aspire-rvc
+  friendly_name: Aspire RV-C
+  min_version: 2026.12.2
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+api:
+  encryption:
+    key: !secret aspire_rvc_api_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    password: !secret aspire_rvc_ota_password
+
+ethernet:
+  type: W5500
+  clk_pin: GPIO15
+  mosi_pin: GPIO13
+  miso_pin: GPIO14
+  cs_pin: GPIO16
+  interrupt_pin: GPIO12
+  reset_pin: GPIO39
+
+globals:
+  - id: received_frames
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: last_frame_at
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: capture_window_at
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: capture_window_count
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: capture_omitted
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+
+number:
+  - platform: template
+    name: Capture DGN filter
+    id: capture_dgn
+    entity_category: diagnostic
+    min_value: -1
+    max_value: 131071
+    step: 1
+    initial_value: -1
+    restore_value: false
+    optimistic: true
+    mode: box
+  - platform: template
+    name: Capture source filter
+    id: capture_source
+    entity_category: diagnostic
+    min_value: -1
+    max_value: 255
+    step: 1
+    initial_value: -1
+    restore_value: false
+    optimistic: true
+    mode: box
+
+switch:
+  - platform: template
+    name: Capture RV-C frames
+    id: capture_frames
+    entity_category: diagnostic
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: capture_timer
+
+script:
+  - id: capture_timer
+    mode: restart
+    then:
+      - delay: 120s
+      - switch.turn_off: capture_frames
+
+canbus:
+  - platform: esp32_can
+    id: rvc_bus
+    tx_pin: GPIO2
+    rx_pin: GPIO3
+    can_id: 0
+    use_extended_id: true
+    bit_rate: 250kbps
+    mode: LISTENONLY
+    rx_queue_len: 128
+    tx_queue_len: 0
+    on_frame:
+      - can_id: 0
+        can_id_mask: 0
+        use_extended_id: true
+        remote_transmission_request: false
+        then:
+          - lambda: |-
+              const uint32_t now = millis();
+              id(received_frames)++;
+              id(last_frame_at) = now;
+              const uint32_t dgn = (can_id >> 8) & 0x1FFFF;
+              const uint8_t source = can_id & 0xFF;
+              if (!id(capture_frames).state) return;
+              const int filter_dgn = (int) id(capture_dgn).state;
+              const int filter_source = (int) id(capture_source).state;
+              if (filter_dgn >= 0 && dgn != (uint32_t) filter_dgn) return;
+              if (filter_source >= 0 && source != filter_source) return;
+              if ((uint32_t)(now - id(capture_window_at)) >= 1000) {
+                id(capture_window_at) = now;
+                id(capture_window_count) = 0;
+              }
+              // Bounded diagnostic logging, not a lossless CAN recorder.
+              if (id(capture_window_count)++ >= 50) {
+                id(capture_omitted)++;
+                return;
+              }
+              std::string payload;
+              for (auto value : x) payload += str_sprintf("%02X ", value);
+              ESP_LOGI("rvc", "RX ID=%08lX DGN=%05lX SA=%02X LEN=%u DATA=%s",
+                       (unsigned long) can_id, (unsigned long) dgn,
+                       source, (unsigned) x.size(), payload.c_str());
+
+binary_sensor:
+  - platform: status
+    name: Gateway connected
+    entity_category: diagnostic
+  - platform: template
+    name: RV-C traffic present
+    entity_category: diagnostic
+    lambda: |-
+      return id(received_frames) != 0 &&
+             (uint32_t)(millis() - id(last_frame_at)) < 10000;
+
+sensor:
+  - platform: uptime
+    name: Uptime
+    entity_category: diagnostic
+  - platform: template
+    name: RV-C received frames
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 10s
+    lambda: return id(received_frames);
+  - platform: template
+    name: RV-C last frame age
+    entity_category: diagnostic
+    unit_of_measurement: s
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: |-
+      if (id(received_frames) == 0) return NAN;
+      return (uint32_t)(millis() - id(last_frame_at)) / 1000.0f;
+  - platform: template
+    name: Capture omitted frames
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 10s
+    lambda: return id(capture_omitted);
+
+text_sensor:
+  - platform: ethernet_info
+    ip_address:
+      name: IP address
+      entity_category: diagnostic
+
+# All eight physical outputs remain unconfigured and must be left unwired.
+# This file provides monitoring and message discovery, not coach control.

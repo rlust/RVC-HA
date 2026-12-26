@@ -1,5 +1,10 @@
 # RV-C MQTT Control Application with Home Assistant Integration
 
+## 2022 Aspire Waveshare ESPHome gateway
+
+See the [Waveshare DIN-rail gateway project](docs/aspire-2022-waveshare/README.md), including [where to find the RV-C connector and which photos to take](docs/aspire-2022-waveshare/connector-location.md), parts costs, order worksheet and the compiled passive ESPHome configuration. Physical connector confirmation and live coach mapping are pending.
+
+
 ## Overview
 
 The RV-C MQTT Control Application is a web-based tool designed to monitor and control RV-C devices (dimmers, vents, temperature sensors, HVAC systems) on a CAN bus network in recreational vehicles (RVs). Integrated with Home Assistant, it provides a mobile-friendly interface, real-time data visualization, logging, notifications, and secure access, enhancing RV management through MQTT messaging.
@@ -109,3 +114,4 @@ The RV-C MQTT Control Application is a web-based tool designed to monitor and co
 ## License
 
 This project is licensed under the terms of the included LICENSE file.
+
