@@ -8,7 +8,7 @@ Selected board: **Waveshare ESP32-S3-POE-ETH-8DI-8DO, SKU 32108**, with isolated
 
 [View the three installation photos](installation-photos.md), published with the owner's permission on December 27, 2026.
 
-The owner confirms the current Pi-to-RV-C connection is working. For a Waveshare replacement, plan to reuse that existing coach-side lead after verifying the Pi CAN-board pinout and suitable termination. A spare network socket/new drop cable is only needed if the Waveshare is added in parallel or the existing lead cannot be reused.
+The owner confirms the current Pi-to-RV-C connection is working. Keep the Pi in service. The proposed parallel listener needs a separate confirmed drop.
 
 ## Start here
 
@@ -18,9 +18,9 @@ The owner confirms the current Pi-to-RV-C connection is working. For a Waveshare
 4. Copy [aspire-rvc.yaml](aspire-rvc.yaml) into ESPHome. Merge the keys in [secrets.example.yaml](secrets.example.yaml) into your existing local secrets file and replace both placeholders before building.
 5. Use the [device mapping worksheet](Aspire_RVC_Device_Map.csv) when observing factory controls and messages.
 
-## Current replacement shopping list
+## Purchase on hold
 
-[What to order for the Waveshare replacement](replacement-order-list.md): **$48.02** for the controller, rail and end stops; **$75.22** with the listed power/installation-supply allowances, before shipping and tax. Reuse the working RV-C lead and existing suitable Ethernet/USB cables after checking the Pi-end wiring. This supersedes the cable quantities in the earlier all-new-parts budget below for a replacement installation.
+[Updated order and CAN connections](replacement-order-list.md) • **$100.22** before shipping and tax with a dedicated drop cable and existing spare USB and Ethernet leads. ESPHome has no command bridge or decoded coach telemetry. Verify all Pi services, command paths and feedback before considering replacement.
 
 ## Original all-new-parts cost and readiness
 
