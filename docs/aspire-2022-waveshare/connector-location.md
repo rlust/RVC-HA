@@ -1,8 +1,18 @@
 # Finding the RV-C connection on a 2022 Entegra Aspire
 
-Updated December 26, 2026. This is a photo-identification guide for adding the Waveshare ESPHome gateway. No connector on this particular coach has yet been visually confirmed.
+Updated December 27, 2026. The supplied photos identify an RV-C COMMON DROP TAP, and the owner confirms that the existing Pi-to-CAN-bus RV-C connection is currently working.
 
-## Where to start
+## Confirmed installation and photos
+
+[View the three installation photos and migration notes](installation-photos.md).
+
+The third photo shows the COMMON DROP TAP and orange terminal labels V-, CAN L, CAN H, V+. The first photo shows the Pi gateway in the equipment rack. Its exact CAN-board terminal markings still need a close-up before making the Waveshare wiring map.
+
+**For a Pi replacement, reuse the existing working RV-C lead if its length, condition and gateway-end termination are suitable. A separate spare coach socket is only needed for a parallel addition.** Keep the Pi connected until the Waveshare is configured and the changeover is ready. The original cable allowance is provisional and may be unnecessary for a replacement.
+
+The orange Wago terminal and the smaller 3M drop-cable connections are different interfaces. Read labels on the actual equipment rather than transferring the orange terminal order to 3M pin numbering.
+
+## Original search guidance
 
 **Start at the passenger-side electrical distribution compartment and look for the Firefly G12 panel.** This is the best model-year-supported starting point, rather than an assumed exact basement bay or interior cabinet.
 
@@ -16,7 +26,7 @@ Entegra's July 2022 service bulletin **22-068** covers certain 2020-2022 Aspire,
 4. Without moving any plugs, look for a port marked **NET**, **NETWORK**, **RV-C**, or a nearby small network distribution/drop-tap block with spare sockets.
 5. Photograph all visible small network connections and their labels. A socket shape and pin count still need confirmation even if the label says Network.
 
-**The exact access door, G12 position, panel revision and spare socket on this particular 2022 Aspire remain unverified.** If there is no obvious Firefly panel, send the wide photo and the floorplan designation instead of dismantling equipment.
+**The photos locate the tap in the photographed electrical area. The named access compartment, G12 model label, exact CAN-board termination and any spare socket remain unverified.** The existing Pi connection is confirmed working by the owner.
 
 ## Other locations to check if the first area is not accessible
 
@@ -44,7 +54,7 @@ Some Firefly panels also have differently keyed service connections. A four-pin 
 
 ## The pictures to send
 
-Please send these in the conversation; they do not need to be posted publicly on GitHub:
+The initial requested photos are now published with the owner's permission. For any additional pictures:
 
 1. **Wide view:** the whole electrical compartment or cabinet, including the Firefly panel and surrounding labels.
 2. **Panel identification:** a clear close-up of the Firefly model/revision label and any circuit/load list.
@@ -58,9 +68,9 @@ A short video sweeping across the compartment can help if the camera cannot focu
 - Leave every connector and terminating resistor in place. An apparently unused socket with a small fitted plug may be a terminator.
 - Open normal service-access doors only. Do not remove mains breaker covers or reach around exposed energized wiring just to obtain a photograph.
 - Do not cut the Firefly cable, probe contacts, add termination or connect the Waveshare during identification.
-- Cover passwords, pairing codes or personal labels before sharing photos publicly. The repository contains no photos of this coach yet.
+- Cover passwords, pairing codes or personal labels before sharing photos publicly. The three authorized installation photos are linked above.
 
-Once the photos confirm the panel and socket, record the exact location and annotate the selected open port. After the Waveshare arrives, verify its isolated CAN reference terminal and termination jumper before completing the wiring described in the [installation guide](Aspire_RVC_Complete_Guide.md).
+For the replacement path, next record the existing Pi CAN terminal labels and cable mapping. For a parallel addition, separately identify a suitable spare socket. After the Waveshare arrives, verify its isolated CAN reference terminal and termination jumper before completing the wiring described in the [installation guide](Aspire_RVC_Complete_Guide.md).
 
 ## Project files
 
